@@ -1,0 +1,22 @@
+services:
+  liuyao:
+    build: .
+    image: liuyao:latest
+    container_name: liuyao-app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+      # 启用 HTTPS 时可改为映射 8443:8443 或 443:8443
+      # - "8443:8443"
+    environment:
+      TZ: Asia/Shanghai
+      # 可选值: http（默认）或 https
+      PROTOCOL: http
+      # 监听端口：http 默认 8080，https 默认 8443
+      PORT: "8080"
+      AUTO_OPEN_BROWSER: "false"
+      # 启用 HTTPS 时取消下面两行注释，并在 volumes 中挂载证书目录
+      # SSL_CERT_FILE: /certs/fullchain.pem
+      # SSL_KEY_FILE: /certs/privkey.pem
+    # volumes:
+    #   - ./certs:/certs:ro

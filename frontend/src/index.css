@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #070911;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(217, 169, 78, 0.14), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 85% 90%, rgba(56, 128, 168, 0.10), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 10% 75%, rgba(168, 68, 56, 0.08), transparent 70%);
+    min-height: 100vh;
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  }
+}
+
+.font-serif-cn {
+  font-family: "Songti SC", "STSong", "Noto Serif SC", "SimSun", Georgia, serif;
+}
+
+.glass-panel {
+  background: linear-gradient(160deg, rgba(20, 24, 39, 0.84) 0%, rgba(11, 14, 24, 0.90) 100%);
+  border: 1px solid rgba(217, 169, 78, 0.22);
+  box-shadow:
+    0 20px 50px -20px rgba(0, 0, 0, 0.75),
+    inset 0 1px 0 rgba(255, 234, 186, 0.08);
+  backdrop-filter: blur(14px);
+}
+
+.gold-text {
+  background: linear-gradient(120deg, #fce5a8 0%, #e5b75c 45%, #b8822e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-btn {
+  background: linear-gradient(135deg, #d9a74a 0%, #b57c25 55%, #8f5c16 100%);
+  box-shadow:
+    0 0 24px rgba(217, 167, 74, 0.30),
+    inset 0 1px 0 rgba(255, 244, 214, 0.45);
+}
+
+.gold-btn:hover:not(:disabled) {
+  background: linear-gradient(135deg, #e7ba62 0%, #c88d31 55%, #a16a1c 100%);
+  box-shadow:
+    0 0 34px rgba(231, 186, 98, 0.48),
+    inset 0 1px 0 rgba(255, 244, 214, 0.6);
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes slow-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: slow-spin 48s linear infinite;
+}
+
+.animate-spin-reverse-slow {
+  animation: slow-spin 64s linear infinite reverse;
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(10, 13, 22, 0.7);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 169, 78, 0.28);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 169, 78, 0.5);
+}

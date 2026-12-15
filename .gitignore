@@ -1,0 +1,23 @@
+# Compiled binaries
+bin/
+liuyao-server
+
+# Frontend dependencies & build artifacts
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+web/dist/*
+!web/dist/.gitkeep
+
+# Local certs & secrets
+certs/
+*.pem
+*.key
+*.crt
+.env
+.env.*
+
+# Editor / OS / local tool files
+.DS_Store
+*.log
+.claude/
